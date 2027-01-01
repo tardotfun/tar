@@ -1,0 +1,6 @@
+node_modules/
+*.tarfun/
+/bin/
+*.log
+.DS_Store
+me.json

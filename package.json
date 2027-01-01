@@ -1,0 +1,26 @@
+{
+  "name": "tarfun",
+  "version": "0.1.0",
+  "description": "Saves data onchain in the TAR format and rebuilds it, with your own wallet and node",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": { "tarfun": "src/tool/main.ts" },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "engines": { "bun": ">=1.4.4" },
+  "dependencies": {
+    "@noble/curves": "2.5.2",
+    "@scure/base": "2.5.1",
+    "@scure/btc-signer": "2.5.0",
+    "viem": "2.58.18"
+  },
+  "devDependencies": {
+    "@noble/hashes": "2.5.1",
+    "@types/bun": "1.5.0",
+    "typescript": "7.1.2"
+  },
+  "overrides": { "ws": "8.23.4" }
+}
