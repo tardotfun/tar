@@ -172,12 +172,26 @@ Locked data opens there with the 64 hex letters that `save` shows below the key,
 
 [FORMAT.md](FORMAT.md) describes every byte for people who write a reader of their own, and `src/format/reader/vectors.txt` holds examples to test one with.
 
+## For agents
+
+An AI agent can use this tool or the [API of tar.fun](docs/api.md), and neither asks for an account.
+
+```
+tarfun save report.md --on solana --wallet solana=~/agent.json --most 0.01 --yes
+tarfun read <full ID> --to back
+```
+
+`--yes` pays without asking, and `--most` is the highest amount that the agent can spend. `read` and `check` need no wallet, and their end codes are listed under Commands. Data is public on every network and permanent on a main network, so an agent should ask its user before it saves anything private.
+
+With the API, one Solana payment covers every network, and the agent needs no coins of the other networks.
+
 ## Tests
 
 `bun run check` checks the types and `bun test` runs the tests. Tests for EVM networks need `anvil` in `~/.foundry/bin`. Tests for Bitcoin and Solana run when the settings `BITCOIND` and `VALIDATOR` hold the paths of `bitcoind` and `solana-test-validator`.
 
 ## Other documents
 
+- [docs/api.md](docs/api.md) describes the API of tar.fun for apps and agents.
 - [HOW-IT-WORKS.md](HOW-IT-WORKS.md) explains why a save is built this way, what VALID proves and what you have to trust.
 - [SECURITY.md](SECURITY.md) says how to report a security hole.
 - The license is [MIT](LICENSE).
